@@ -6,6 +6,14 @@
         <p class="page-desc">{{ meta.desc }}</p>
       </div>
       <div class="page-actions">
+        <RouterLink
+          v-if="meta.key === 'posted'"
+          class="btn primary correction-entry-btn"
+          data-testid="correction-batch-entry"
+          to="/correction"
+        >
+          新增更正批次
+        </RouterLink>
         <button class="btn primary" data-testid="open-create" type="button" @click="openCreate">
           登记{{ meta.entity }}
         </button>
@@ -14,6 +22,9 @@
         </button>
       </div>
     </header>
+
+    <!-- 杆塔工作台：标识更正批次逐条确认后生成的待办与领取/归属核对 -->
+    <PoleTodoPanel v-if="meta.key === 'pole'" />
 
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
@@ -104,6 +115,7 @@ import {
   runAction as applyAction,
 } from '@/api/local-service'
 import type { EntryRow } from '@/data/types'
+import PoleTodoPanel from '@/components/PoleTodoPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
